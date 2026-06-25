@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --deep-purple: #3e1a47;
+            --gold: #d4af37;
+            --parchment: #f4e4bc;
+            --dark-gray: #2c2c2c;
+        }
+
+        body { font-family: 'Georgia', serif; margin: 0; background-color: var(--parchment); color: #222; }
+        section { padding: 40px 20px; text-align: center; }
+        h1, h2 { color: var(--deep-purple); }
+
+        .workshop-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 20px; 
+            max-width: 900px; 
+            margin: 20px auto; 
+        }
+
+        .workshop-cube { 
+            background: var(--parchment); 
+            border: 2px solid var(--gold); 
+            border-radius: 20px; 
+            color: var(--deep-purple); 
+            padding: 20px; 
+            cursor: pointer; 
+            aspect-ratio: 1 / 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .workshop-cube:hover { transform: scale(1.05); background: #fdf5e6; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); }
+        .modal-content { 
+            background: var(--parchment); margin: 10% auto; padding: 30px; width: 60%; 
+            border: 3px solid var(--gold); border-radius: 20px; 
+            text-align: left; color: var(--deep-purple); line-height: 1.8;
+        }
+
+	    .magic-section { 
+            background: linear-gradient(rgba(62, 26, 71, 0.9), rgba(62, 26, 71, 0.9)), 
+                        url('https://www.wallpapershop.co.uk/news/wp-content/uploads/2021/05/Harry-Potter-Wallpaper-Slytherin-Hogwarts-Gryffindor-Hufflepuff-Ravenclaw-Marauders-Map-Wallpaper.jpg');
+            background-size: cover; 
+            background-position: center;
+            color: var(--gold); 
+            padding-bottom: 60px; 
+        }
+	.magic-section h2 { color: var(--gold); }
+	.contact-footer { background-color: var(--dark-gray); color: var(--gold); padding: 40px; }
+        .contact-footer h2 { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Quills and Queries: Master the Alchemy of Narrative</h1>
+        <p>Unlock the magic within. Start your story with Lexie.</p>
+    </section>
+
+    <section class="magic-section">
+        <h2>The Magic of Our Workshops</h2>
+        <div class="workshop-grid" id="workshop-container"></div>
+    </section>
+
+    <section id="about">
+        <h2>Meet your guide, Lexie</h2>
+        <p>As a working writer and educator with ten years of experience, I do not just teach theory. I teach the practice of finding your unique voice.</p>
+    </section>
+
+    <section class="contact-footer">
+        <h2>Email us and let the magic begin</h2>
+        <p>Connect with your creativity. Reach out for consultations and group events.</p>
+        <p style="font-size: 1.2em; font-weight: bold;">quillsandqueriesph@gmail.com</p>
+    </section>
+
+    <div id="modal" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+            <button onclick="document.getElementById('modal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const workshops = [
+            { title: "Sensory Writing", desc: "This workshop dives deep into the 'show, don't tell' philosophy. Writers will participate in guided exercises designed to anchor scenes in smell, touch, taste, and sound, moving beyond visual descriptions to create fully immersive worlds." },
+            { title: "7-Line Story", desc: "In this high-intensity micro-fiction challenge, writers learn the power of economy. By working under the constraint of exactly seven lines, students discover how to maximize emotional impact and tighten their narrative focus." },
+            { title: "Relatable Antagonists", desc: "We explore the psychology of the villain. Through character mapping and motivation studies, students will learn how to write antagonists who are the heroes of their own stories, making them far more compelling to the reader." },
+            { title: "World-Building Artifacts", desc: "Instead of overwhelming world-building, we start small. Students create history, culture, and societal norms by describing three ordinary, everyday objects from a fictional world. It is a masterclass in establishing setting through detail." },
+            { title: "Unreliable Narrator", desc: "This session plays with perspective and memory. We will examine how a character's bias and trauma change the truth of a story, giving students the tools to craft complex narrators who challenge the reader's trust." },
+            { title: "Dialogue Under Pressure", desc: "We focus on what characters leave unsaid. Students will craft subtext-heavy conversations where characters have high stakes and specific goals, teaching them how to use silence and action to drive the plot forward." },
+            { title: "Finding Your Voice", desc: "A low-stakes, high-freedom freewriting session. We use timed prompts and stream of consciousness techniques to bypass the 'inner critic,' helping writers reclaim their natural rhythm and confidence on the page." }
+        ];
+
+        const container = document.getElementById('workshop-container');
+        workshops.forEach(w => {
+            const cube = document.createElement('div');
+            cube.className = 'workshop-cube';
+            cube.innerHTML = `<strong>${w.title}</strong>`;
+            cube.onclick = () => {
+                document.getElementById('modal-title').innerText = w.title;
+                document.getElementById('modal-desc').innerText = w.desc;
+                document.getElementById('modal').style.display = 'block';
+            };
+            container.appendChild(cube);
+        });
+    </script>
+</body>
+</html>
